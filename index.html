@@ -503,17 +503,68 @@ class="ico" style="width: 40px; height: 40px; font-size: 18px;">🗓️</div><h3
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="section-head"><h2>Частые вопросы</h2></div>
-    <div class="faq" id="faq">
-      <div class="faq-item"><button class="faq-q">С какого возраста можно работать курьером?<span class="plus">+</span></button><div class="faq-a">Основное оформление — с 18 лет. В отдельных городах есть возможность сотрудничества с 16 лет при наличии полного пакета документов.</div></div>
-      <div class="faq-item"><button class="faq-q">Можно ли доставлять на велосипеде или самокате?<span class="plus">+</span></button><div class="faq-a">Да. Пешком, на велосипеде, самокате или автомобиле — выбирайте удобный вариант. На транспорте доход обычно выше.</div></div>
-      <div class="faq-item"><button class="faq-q">Можно ли совмещать с основной работой или учёбой?<span class="plus">+</span></button><div class="faq-a">Да, график гибкий: вы сами выбираете слоты и районы. Многие совмещают доставку с учёбой или другой занятостью.</div></div>
-      <div class="faq-item"><button class="faq-q">Как часто приходят выплаты?<span class="plus">+</span></button><div class="faq-a">Для курьеров-партнёров в статусе самозанятых доступны ежедневные выплаты.</div></div>
+  <!-- FAQ -->
+  <section class="faq-section" style="background: var(--bg-white); padding: 80px 0;">
+    <div class="container">
+      <div class="section-head" style="text-align: center; margin-bottom: 50px;">
+        <h2 style="font-size: clamp(28px, 4vw, 40px); font-weight: 800;">Частые вопросы</h2>
+        <p style="color: var(--text-muted); font-size: 18px;">Отвечаем на главное, что волнует новичков</p>
+      </div>
+      <div class="faq" style="max-width: 800px; margin: 0 auto;">
+        
+        <!-- 1 -->
+        <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+          <button class="faq-q" style="width: 100%; text-align: left; padding: 24px 0; background: none; border: none; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; color: var(--text-main);">
+            Какие документы нужны для работы? <span class="plus" style="font-size: 24px; color: var(--accent);">+</span>
+          </button>
+          <div class="faq-a" style="max-height: 0; overflow: hidden; transition: 0.3s; color: var(--text-muted); font-size: 16px; padding-bottom: 0;">
+            Для граждан РФ: паспорт и медицинская книжка (можно оформить после подключения). Для граждан ЕАЭС (Киргизия, Казахстан, Армения, Беларусь): паспорт, регистрация, медкнижка и СНИЛС.
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+          <button class="faq-q" style="width: 100%; text-align: left; padding: 24px 0; background: none; border: none; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; color: var(--text-main);">
+            Как быстро приходят выплаты? <span class="plus" style="font-size: 24px; color: var(--accent);">+</span>
+          </button>
+          <div class="faq-a" style="max-height: 0; overflow: hidden; transition: 0.3s; color: var(--text-muted); font-size: 16px; padding-bottom: 0;">
+            Для самозанятых граждан РФ и ЕАЭС выплаты приходят на карту <b>каждый день</b>. Для граждан других стран — раз в неделю по договору.
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+          <button class="faq-q" style="width: 100%; text-align: left; padding: 24px 0; background: none; border: none; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; color: var(--text-main);">
+            Нужно ли оформлять самозанятость? <span class="plus" style="font-size: 24px; color: var(--accent);">+</span>
+          </button>
+          <div class="faq-a" style="max-height: 0; overflow: hidden; transition: 0.3s; color: var(--text-muted); font-size: 16px; padding-bottom: 0;">
+            Да, для получения ежедневных выплат нужно быть самозанятым. Если у вас ее нет, мы поможем оформить через приложение «Мой налог» за 5 минут прямо при подключении. Это бесплатно.
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+          <button class="faq-q" style="width: 100%; text-align: left; padding: 24px 0; background: none; border: none; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; color: var(--text-main);">
+            Можно ли работать иностранным гражданам? <span class="plus" style="font-size: 24px; color: var(--accent);">+</span>
+          </button>
+          <div class="faq-a" style="max-height: 0; overflow: hidden; transition: 0.3s; color: var(--text-muted); font-size: 16px; padding-bottom: 0;">
+            Да. Для граждан Киргизии, Казахстана, Армении и Беларуси достаточно паспорта, СНИЛС и медкнижки. Для граждан других стран потребуется патент и договор.
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+          <button class="faq-q" style="width: 100%; text-align: left; padding: 24px 0; background: none; border: none; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; color: var(--text-main);">
+            Какой график работы и есть ли штрафы? <span class="plus" style="font-size: 24px; color: var(--accent);">+</span>
+          </button>
+          <div class="faq-a" style="max-height: 0; overflow: hidden; transition: 0.3s; color: var(--text-muted); font-size: 16px; padding-bottom: 0;">
+            График полностью свободный: вы сами выбираете смены в приложении. Штрафов за невыход на смену нет. Главное — соблюдать правила сервиса и вежливо общаться с клиентами.
+          </div>
+        </div>
+
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 <!-- Контакты для связи -->
 <section class="contacts-section" style="padding: 80px 0; background: #F8F9FA;">
   <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
