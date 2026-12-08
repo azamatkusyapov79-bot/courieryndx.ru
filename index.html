@@ -271,6 +271,57 @@ font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-conte
     color: var(--text-main); 
   }
   <div class="cf-turnstile" data-sitekey="0x4AAAAAAGljPIyrz-zrFqz1" data-theme="light"></div>
+    /* Стили для карточек преимуществ */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .feature-card {
+    background: var(--bg-white);
+    padding: 32px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    border-color: var(--accent);
+  }
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    background: #F8F9FA;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .feature-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--text-main);
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .feature-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-main);
+  }
+  .feature-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
 </style>
 </head>
 <body>
@@ -521,7 +572,7 @@ font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-conte
         <img src="foot.jpg" alt="Пеший" class="t-card-img">
         <div class="t-card-content">
           <h3>Пеший курьер</h3>
-          <div class="price">от 100 000 ₽</div>
+          <div class="price">от 80 000 ₽</div>
           <p>Отличный старт. Не нужен транспорт, выбирай заказы поблизости.</p>
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAGljPIyrz-zrFqz1" data-theme="light"></div>
           <a href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=d816c420016e45e1bb8e6307f6b8c848&utm_content=blank" class="btn btn-yellow" target="_blank" rel="noopener nofollow">Выбрать</a>
@@ -531,7 +582,7 @@ font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-conte
         <img src="bike.jpg" alt="Вело" class="t-card-img">
         <div class="t-card-content">
           <h3>Велокурьер</h3>
-          <div class="price">от 120 000 ₽</div>
+          <div class="price">от 90 000 ₽</div>
           <p>Доход выше на 35%. Есть скидки на аренду велосипедов и самокатов.</p>
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAGljPIyrz-zrFqz1" data-theme="light"></div>
           <a href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=d816c420016e45e1bb8e6307f6b8c848&utm_content=blank" class="btn btn-yellow" target="_blank" rel="noopener nofollow">Выбрать</a>
@@ -541,7 +592,7 @@ font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-conte
         <img src="auto.jpg" alt="Авто" class="t-card-img">
         <div class="t-card-content">
           <h3>Автокурьер</h3>
-          <div class="price">от 150 000 ₽</div>
+          <div class="price">от 110 000 ₽</div>
           <p>Самый высокий доход (на 60% выше). Можно брать тяжелые заказы.</p>
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAGljPIyrz-zrFqz1" data-theme="light"></div>
           <a href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=d816c420016e45e1bb8e6307f6b8c848&utm_content=blank" class="btn btn-yellow" target="_blank" rel="noopener nofollow">Выбрать</a>
@@ -558,58 +609,76 @@ font-size: 20px; font-weight: 700; cursor: pointer; display: flex; justify-conte
       <h2>Плюсы быть с нами</h2>
       <p>Всё, что нужно для комфортной работы</p>
     </div>
-    <div class="features-grid">
+        <div class="features-grid">
       
       <div class="feature-card">
-        <div class="feature-icon">⏰</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
         <h3>Свободное расписание</h3>
         <p>Выбирайте удобное время для доставок. Работайте, когда хотите.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">🎓</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+        </div>
         <h3>Можно без опыта</h3>
         <p>Опыт для доставок не требуется! Всему научим за пару минут.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">📍</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </div>
         <h3>Район на выбор</h3>
         <p>Вы можете выбирать нужный вам район для доставок.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">🎁</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+        </div>
         <h3>Бесплатный термокороб</h3>
         <p>Термокороб выдается бесплатно в ПВЗ или Курьерском Центре.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">💸</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+        </div>
         <h3>Выплаты 1 раз в день</h3>
         <p>Самозанятым курьерам деньги выплачиваются 1 раз в день.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">🤝</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+        </div>
         <h3>Чаевые от клиентов</h3>
         <p>Все чаевые 100% остаются у вас.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">🛴</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+        </div>
         <h3>Скидка на аренду</h3>
         <p>Скидка на аренду электровелосипеда. Условия уточняйте в своём городе.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">📈</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        </div>
         <h3>Высокий доход</h3>
         <p>Доход зависит от города, транспорта и количества выполненных заказов.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon">📄</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        </div>
         <h3>Оформление</h3>
         <p>Оформление через «Мой налог» (НПД) или по ГПХ (Москва и МО).</p>
       </div>
