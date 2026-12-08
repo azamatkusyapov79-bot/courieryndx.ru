@@ -834,53 +834,52 @@ class="ad-label">Реклама. ООО «[Яндекс Еда]». erid: CQH36pW
 <a href="#" class="up-btn" id="upBtn">↑</a>
 
 <script>
-        const baseIncome = {
-    // 1. Топовые города (самые высокие ставки)
-    vladivostok: 155000, moscow: 150000, spb: 150000, krasnoyarsk: 130000, ekaterinburg: 130000,
-    khabarovsk: 125000, kaliningrad: 125000, kolpino: 125000, minsk: 120000,
+          const baseIncome = {
+    // Топовые города (Базовая ставка за 8 часов теперь 100 000)
+    vladivostok: 100000, moscow: 95000, spb: 95000, krasnoyarsk: 90000, ekaterinburg: 90000,
+    khabarovsk: 90000, kaliningrad: 85000, kolpino: 85000, minsk: 85000,
     
-    // 2. Высокие ставки (твой список и крупные города)
-    adler: 115000, barnaul: 115000, bataysk: 115000, vladikavkaz: 115000, irkutsk: 115000,
-    kazan: 115000, krasnoe_selo: 115000, novocherkassk: 115000, rostov: 115000, sochi: 115000,
-    voronezh: 115000, gatcina: 115000, nalchik: 115000, nizhny: 115000, severodvinsk: 115000,
-    ussuriysk: 115000, essentuki: 115000, armavir: 115000, astrakhan: 115000, vyborg: 115000,
-    gelendzhik: 115000, dzerzhinsk: 115000, elabuga: 115000, kemerovo: 115000, kingisepp: 115000,
-    kovrov: 115000, krasnodar: 115000, lipetsk: 115000, lytkarino: 115000, murmansk: 115000,
-    naberezhnye_chelny: 115000, nizhnekamsk: 115000, novomoskovsk: 115000, novy_urengoy: 115000,
-    noginsk: 115000, obninsk: 115000, penza: 115000, perm: 115000, petrozavodsk: 115000,
-    pushkin: 115000, taganrog: 115000, tomsk: 115000, tyumen: 115000, ulan_ude: 115000,
-    ufa: 115000, blagoveshchensk: 115000, bronnicy: 115000, bryansk: 115000, volgograd: 115000,
-    volzhsky: 115000, vsevolozhsk: 115000, domodedovo: 115000, dubna: 115000, zheleznodorozhny: 115000,
-    ivanteevka: 115000, izhevsk: 115000, kamyshin: 115000, magnitogorsk: 115000, novokuznetsk: 115000,
-    omsk: 115000, orenburg: 115000, pskov: 115000, pyatigorsk: 115000, saransk: 115000,
-    smolensk: 115000, stavropol: 115000, surgut: 115000, tver: 115000, tobolsk: 115000,
-    tolyatti: 115000, tula: 115000, ulyanovsk: 115000, himki: 115000, shahty: 115000,
-    shcherbinka: 115000,
+    // Высокие ставки (Базовая ставка 80 000)
+    adler: 80000, barnaul: 80000, bataysk: 80000, vladikavkaz: 80000, irkutsk: 80000,
+    kazan: 80000, krasnoe_selo: 80000, novocherkassk: 80000, rostov: 80000, sochi: 80000,
+    voronezh: 80000, gatcina: 80000, nalchik: 80000, nizhny: 80000, severodvinsk: 80000,
+    ussuriysk: 80000, essentuki: 80000, armavir: 80000, astrakhan: 80000, vyborg: 80000,
+    gelendzhik: 80000, dzerzhinsk: 80000, elabuga: 80000, kemerovo: 80000, kingisepp: 80000,
+    kovrov: 80000, krasnodar: 80000, lipetsk: 80000, lytkarino: 80000, murmansk: 80000,
+    naberezhnye_chelny: 80000, nizhnekamsk: 80000, novomoskovsk: 80000, novy_urengoy: 80000,
+    noginsk: 80000, obninsk: 80000, penza: 80000, perm: 80000, petrozavodsk: 80000,
+    pushkin: 80000, taganrog: 80000, tomsk: 80000, tyumen: 80000, ulan_ude: 80000,
+    ufa: 80000, blagoveshchensk: 80000, bronnicy: 80000, bryansk: 80000, volgograd: 80000,
+    volzhsky: 80000, vsevolozhsk: 80000, domodedovo: 80000, dubna: 80000, zheleznodorozhny: 80000,
+    ivanteevka: 80000, izhevsk: 80000, kamyshin: 80000, magnitogorsk: 80000, novokuznetsk: 80000,
+    omsk: 80000, orenburg: 80000, pskov: 80000, pyatigorsk: 80000, saransk: 80000,
+    smolensk: 80000, stavropol: 80000, surgut: 80000, tver: 80000, tobolsk: 80000,
+    tolyatti: 80000, tula: 80000, ulyanovsk: 80000, himki: 80000, shahty: 80000,
+    shcherbinka: 80000,
 
-    // 3. Средние ставки (было 65-70к, теперь 90-100к)
-    abakan: 95000, almetyevsk: 95000, aprelevka: 95000, arkhangelsk: 95000, balakovo: 95000,
-    berdsk: 95000, veliky_novgorod: 95000, dmitrov: 95000, egoryevsk: 95000, zvenigorod: 95000,
-    zelenograd: 95000, ivanovo: 95000, yoshkar_ola: 95000, kirov: 95000, klin: 95000,
-    kolomna: 95000, komsomolsk: 95000, kotelniki: 95000, kursk: 95000, naro_fominsk: 95000,
-    nizhnevartovsk: 95000, novorossiysk: 95000, novosibirsk: 95000, ryazan: 95000,
-    samara: 95000, saratov: 95000, serpuhov: 95000, solnechnogorsk: 95000, troitsk: 95000,
-    fryazino: 95000, hanty_mansiysk: 95000, cheboksary: 95000, chelyabinsk: 95000,
-    cherepovets: 95000, shchelkovo: 95000, elektrostal: 95000, yaroslavl: 95000,
-    rybinsk: 95000, petergof: 95000, anapa: 95000, vladimir: 95000, volgodonsk: 95000,
-    zhukovsky: 95000, zelenodolsk: 95000, kaluga: 95000, kislovodsk: 95000, maykop: 95000,
-    miass: 95000, mytischi: 95000, odintsovo: 95000, orel: 95000, stupino: 95000,
-    syzran: 95000, syktyvkar: 95000, yakutsk: 95000, vologda: 95000, kostroma: 95000,
-    belgorod: 95000, biysk: 95000, mineralnye_vody: 95000, nizhny_tagil: 95000,
-    stary_oskol: 95000, sterlitamak: 95000, tambov: 95000, yeysk: 95000, nakhodka: 95000,
-    kurgan: 95000, balashiha: 95000, vidnoe: 95000, voskresensk: 95000, dzerzhinsky: 95000,
-    dolgoprudny: 95000, istra: 95000, korolev: 95000, krasnaya_polyana: 95000,
-    krasnogorsk: 95000, lobnya: 95000, lyubertsy: 95000, mozhaysk: 95000, murom: 95000,
-    nagabino: 95000, nefteyugansk: 95000, orekhovo_zuevo: 95000, pavlovsky_posad: 95000,
-    podolsk: 95000, pushkino: 95000, ramenskoe: 95000, reutov: 95000, sergiev_posad: 95000,
-    sosnovy_bor: 95000, chekhov: 95000, chita: 95000, mahachkala: 95000, neftekamsk: 95000,
-    engels: 95000
+    // Средние ставки (Базовая ставка 65 000)
+    abakan: 65000, almetyevsk: 65000, aprelevka: 65000, arkhangelsk: 65000, balakovo: 65000,
+    berdsk: 65000, veliky_novgorod: 65000, dmitrov: 65000, egoryevsk: 65000, zvenigorod: 65000,
+    zelenograd: 65000, ivanovo: 65000, yoshkar_ola: 65000, kirov: 65000, klin: 65000,
+    kolomna: 65000, komsomolsk: 65000, kotelniki: 65000, kursk: 65000, naro_fominsk: 65000,
+    nizhnevartovsk: 65000, novorossiysk: 65000, novosibirsk: 65000, ryazan: 65000,
+    samara: 65000, saratov: 65000, serpuhov: 65000, solnechnogorsk: 65000, troitsk: 65000,
+    fryazino: 65000, hanty_mansiysk: 65000, cheboksary: 65000, chelyabinsk: 65000,
+    cherepovets: 65000, shchelkovo: 65000, elektrostal: 65000, yaroslavl: 65000,
+    rybinsk: 65000, petergof: 65000, anapa: 65000, vladimir: 65000, volgodonsk: 65000,
+    zhukovsky: 65000, zelenodolsk: 65000, kaluga: 65000, kislovodsk: 65000, maykop: 65000,
+    miass: 65000, mytischi: 65000, odintsovo: 65000, orel: 65000, stupino: 65000,
+    syzran: 65000, syktyvkar: 65000, yakutsk: 65000, vologda: 65000, kostroma: 65000,
+    belgorod: 65000, biysk: 65000, mineralnye_vody: 65000, nizhny_tagil: 65000,
+    stary_oskol: 65000, sterlitamak: 65000, tambov: 65000, yeysk: 65000, nakhodka: 65000,
+    kurgan: 65000, balashiha: 65000, vidnoe: 65000, voskresensk: 65000, dzerzhinsky: 65000,
+    dolgoprudny: 65000, istra: 65000, korolev: 65000, krasnaya_polyana: 65000,
+    krasnogorsk: 65000, lobnya: 65000, lyubertsy: 65000, mozhaysk: 65000, murom: 65000,
+    nagabino: 65000, nefteyugansk: 65000, orekhovo_zuevo: 65000, pavlovsky_posad: 65000,
+    podolsk: 65000, pushkino: 65000, ramenskoe: 65000, reutov: 65000, sergiev_posad: 65000,
+    sosnovy_bor: 65000, chekhov: 65000, chita: 65000, mahachkala: 65000, neftekamsk: 65000,
+    engels: 65000
   };
-
   const multipliers = { foot: 1, bike: 1.35, auto: 1.60 };
   let currentCity = 'moscow';
   let currentType = 'foot';
