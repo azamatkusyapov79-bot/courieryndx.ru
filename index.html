@@ -1007,7 +1007,91 @@ class="ad-label">Реклама. ООО «[Яндекс Еда]». erid: CQH36pW
     if(window.scrollY > 400) upBtn.classList.add('show');
     else upBtn.classList.remove('show');
   });
+    // --- ЛОГИКА СЛАЙДЕР-КАПЧИ ---
+  const urlParams = new URLSearchParams(window.location.search);
+  const isFromAds = urlParams.has('utm_source') || urlParams.has('yclid');
+  const isVerified = sessionStorage.getItem('bot_verified');
+
+  // Показываем капчу только тем, кто пришел с рекламы
+  if (isFromAds && !isVerified) {
+    document.getElementById('bot-overlay').style.display = 'flex';
+  }
+
+  const sliderThumb = document.getElementById('slider-thumb');
+  const sliderTrack = document.getElementById('slider-track');
+  const sliderText = document.getElementById('slider-text');
+
+  let isDragging = false;
+  let startX = 0;
+  let currentX = 0;
+  const maxMove = sliderTrack.offsetWidth - sliderThumb.offsetWidth - 8;
+
+  sliderThumb.addEventListener('mousedown', startDrag);
+  sliderThumb.addEventListener('touchstart', startDrag, {passive: true});
+
+  function startDrag(e) {
+    isDragging = true;
+    startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+    sliderThumb.style.cursor = 'grabbing';
+    sliderThumb.style.transition = 'none';
+  }
+
+  document.addEventListener('mousemove', drag);
+  document.addEventListener('touchmove', drag, {passive: false});
+  document.addEventListener('mouseup', endDrag);
+  document.addEventListener('touchend', endDrag);
+
+  function drag(e) {
+    if (!isDragging) return;
+    const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+    let deltaX = clientX - startX;
+    if (deltaX < 0) deltaX = 0;
+    if (deltaX > maxMove) deltaX = maxMove;
+    currentX = deltaX;
+    sliderThumb.style.left = (currentX + 4) + 'px';
+  }
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    sliderThumb.style.cursor = 'grab';
+
+    if (currentX >= maxMove - 5) {
+      sliderTrack.style.background = '#E8F5E9';
+      sliderThumb.style.background = '#00C853';
+      sliderThumb.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      sliderText.textContent = 'Проверка пройдена!';
+      sliderText.style.color = '#00C853';
+      sessionStorage.setItem('bot_verified', 'true');
+
+      setTimeout(() => {
+        document.getElementById('bot-overlay').style.display = 'none';
+      }, 800);
+    } else {
+      sliderThumb.style.transition = 'left 0.3s ease';
+      sliderThumb.style.left = '4px';
+      currentX = 0;
+    }
+  }
 </script>
   <!-- Обновил фавиконку -->
+<!-- Экран блокировки с ползунком -->
+<div id="bot-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.95); z-index: 99999; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+  <div style="background: #fff; padding: 40px 30px; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 400px; width: 90%; text-align: center; border: 1px solid #E5E5E5;">
+    
+    <div style="font-weight: 900; font-size: 24px; margin-bottom: 10px; color: #000;">Еда<span style="background: #FCE000; padding: 2px 8px; border-radius: 6px;">Курьер</span></div>
+    <h2 style="font-size: 20px; margin-bottom: 10px; color: #000;">Проверка безопасности</h2>
+    <p style="font-size: 14px; color: #7F7F7F; margin-bottom: 30px;">Потяните ползунок вправо, чтобы подтвердить, что вы не робот</p>
+
+    <!-- Трек и ползунок -->
+    <div id="slider-track" style="width: 100%; height: 56px; background: #F0F0F0; border-radius: 28px; position: relative; overflow: hidden; border: 1px solid #E5E5E5; user-select: none;">
+      <div id="slider-text" style="position: absolute; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #A0A0A5; pointer-events: none; font-size: 15px;">Тяните вправо →</div>
+      <div id="slider-thumb" style="width: 48px; height: 48px; background: #FCE000; border-radius: 50%; position: absolute; top: 3px; left: 4px; display: flex; align-items: center; justify-content: center; cursor: grab; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: background 0.2s;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+    </div>
+
+  </div>
+</div>
 </body>
 </html>
